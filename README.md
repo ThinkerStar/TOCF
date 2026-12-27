@@ -1,9 +1,15 @@
-# TOCF: Teach Once, Compile Forever
+<h1 align="center">TOCF: Teach Once, Compile Forever</h1>
+
+<p align="center">
+  <b>English</b> | <a href="./README_zh.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://thinkerstar.github.io/TOCF-page/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project Page"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
+</p>
 
 Official simulation framework for **TOCF** (*Teach Once, Compile Forever: Compiling LLM Supervision of VLA Policies into Guards and Skills*).
-
-[![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://thinkerstar.github.io/TOCF-page/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **Scope of this repository:** This repository releases the core **TOCF simulation algorithmic framework** (starting from the hand-written cold-start baseline `lib.v0`), including the three-tier online execution runtime (System 0), sensor-only perception microservice, `dr.v1` decision logging, offline failure clustering, Codex CLI compilation pipeline, 5-Gate Write-Back verifier, 9-group evaluation suite, statistical tests, and report generators.
 
