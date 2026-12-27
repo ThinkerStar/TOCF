@@ -1,0 +1,13 @@
+# Group B: Stateful Teacher (GPT-as-Policy upper bound, per-chunk review)
+group: B
+name: "GPT-as-Policy (stateful, per-chunk)"
+student_steps: 15
+use_guards: false
+use_skills: false
+teacher_mode: stateful
+force_teacher_every_segment: true
+heartbeat_k: 1
+no_progress_n: null
+uncertainty_n: 1
+use_vla_corrector: false
+skill_library_version: "lib.v0"

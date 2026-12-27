@@ -1,0 +1,12 @@
+# Group D: Policy Uncertainty Trigger (N=5 stochastic pi0.5 rollouts, equal-budget matched to F)
+group: D
+name: "Uncertainty-Triggered Review (N=5)"
+student_steps: 15
+use_guards: false
+use_skills: false
+teacher_mode: stateful
+uncertainty_n: 5
+uncertainty_threshold_m: 0.00245
+heartbeat_k: null
+no_progress_n: null
+skill_library_version: "lib.v0"

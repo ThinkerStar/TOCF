@@ -1,0 +1,208 @@
+# RoboDojo 10-task benchmark registry aligned with GPT-as-Policy (Su et al., 2026) & RAX (2026)
+# Dual-arm ARX-X5 (14-DoF: left 6+1, right 6+1), 25 Hz control (dt=0.04s), 3 RGB(-D) cameras.
+simulator:
+  name: RoboDojo
+  robot: dual_arx_x5
+  action_dim: 14
+  action_horizon: 50
+  control_hz: 25.0
+  control_dt: 0.04
+  gripper_semantics: continuous_0_closed_1_open
+  cameras: [cam_high, cam_left_wrist, cam_right_wrist]
+  frame: environment_origin
+  eef_link: link6
+
+tasks:
+  fold_clothes:
+    phase: 1
+    label: "叠衣服"
+    category: "deformable"
+    max_episode_steps: 500
+    requires_arm_return: false
+    instruction: "Fold the clothes neatly."
+    subgoals:
+      - "grasp cloth corners with both arms"
+      - "fold cloth symmetrically along centerline"
+      - "verify neat folded contour and release"
+    reference_scores: {pi05_score: 29.1, pi05_sr: 21.1, mix_score: 100.0, mix_sr: 100.0}
+
+  put_bottles_into_dustbin:
+    phase: 1
+    label: "瓶子入桶"
+    category: "grasp_handover_container"
+    max_episode_steps: 700
+    requires_arm_return: false
+    instruction: "Pick up the bottles and throw them into the dustbin, handing over between arms if necessary."
+    subgoals:
+      - "grasp bottle securely"
+      - "lift bottle above dustbin rim (handover if needed)"
+      - "align over dustbin opening and release inside"
+    reference_scores: {pi05_score: 79.9, pi05_sr: 69.3, mix_score: 100.0, mix_sr: 100.0}
+
+  build_tower:
+    phase: 1
+    label: "搭塔"
+    category: "contact_stability"
+    max_episode_steps: 1050
+    requires_arm_return: false
+    instruction: "Build a stable tower using the wooden blocks and planks."
+    subgoals:
+      - "place base blocks stably"
+      - "place horizontal plank across base"
+      - "stack upper blocks without collapsing tower"
+    reference_scores: {pi05_score: 37.7, pi05_sr: 24.0, mix_score: 64.0, mix_sr: 60.0}
+
+  classify_objects:
+    phase: 2
+    label: "物体分类"
+    category: "semantic_sorting"
+    max_episode_steps: 1100
+    requires_arm_return: true
+    instruction: "Sort the objects by category into the three baskets, then return both arms."
+    subgoals:
+      - "pick each object and identify its category"
+      - "place object into the matching category basket"
+      - "return both arms to home pose"
+    reference_scores: {pi05_score: 24.7, pi05_sr: 12.7, mix_score: 71.0, mix_sr: 60.0}
+
+  make_kong:
+    phase: 2
+    label: "麻将杠牌"
+    category: "sequence_precision"
+    max_episode_steps: 600
+    requires_arm_return: false
+    instruction: "Wait for the opponent to discard a tile, then claim and declare a kong with the matching tiles."
+    subgoals:
+      - "observe opponent discarded tile"
+      - "pick matching tile and align with hand tiles"
+      - "place kong group neatly"
+    reference_scores: {pi05_score: 26.7, pi05_sr: 26.7, mix_score: 40.0, mix_sr: 40.0}
+
+  arrange_largest_number:
+    phase: 2
+    label: "排出最大数字"
+    category: "semantic_ordering"
+    max_episode_steps: 1050
+    requires_arm_return: true
+    instruction: "Arrange the number blocks from left to right on the mat to form the largest possible number, then return both arms."
+    subgoals:
+      - "identify all digit blocks and compute descending order"
+      - "place blocks left-to-right in descending order with upright orientation"
+      - "return both arms to home pose"
+    reference_scores: {pi05_score: 2.3, pi05_sr: 0.5, mix_score: 50.0, mix_sr: 40.0}
+
+  imitate_sorting_sequence:
+    phase: 2
+    label: "模仿排序顺序"
+    category: "memory_sequence"
+    max_episode_steps: 1600
+    requires_arm_return: true
+    instruction: "Observe and remember the demonstrated object placement order, then place the objects into the basket in the exact same sequence and return both arms."
+    subgoals:
+      - "observe and record demonstrated sequence"
+      - "pick and place objects in exact remembered order"
+      - "return both arms to home pose"
+    reference_scores: {pi05_score: 1.6, pi05_sr: 0.0, mix_score: 53.0, mix_sr: 40.0}
+
+  pack_objects_into_box:
+    phase: 2
+    label: "装箱"
+    category: "container_orientation"
+    max_episode_steps: 1300
+    requires_arm_return: true
+    instruction: "Pack all objects into the box facing left, then return both arms."
+    subgoals:
+      - "grasp each object and orient facing left"
+      - "clear box rim and place inside"
+      - "return both arms to home pose"
+    reference_scores: {pi05_score: 18.4, pi05_sr: 2.4, mix_score: 50.0, mix_sr: 20.0}
+
+  classify_objects_by_language:
+    phase: 2
+    label: "按语言分类"
+    category: "language_grounding"
+    max_episode_steps: 1100
+    requires_arm_return: true
+    instruction: "Place each object category into the left, middle, or right basket as specified by the language instruction, then return both arms."
+    subgoals:
+      - "parse category-to-basket mapping from instruction"
+      - "place all objects into designated baskets"
+      - "return both arms to home pose"
+    reference_scores: {pi05_score: 0.6, pi05_sr: 0.0, mix_score: 38.0, mix_sr: 20.0}
+
+  organize_table:
+    phase: 2
+    label: "整理桌面"
+    category: "long_horizon"
+    max_episode_steps: 1000
+    requires_arm_return: true
+    instruction: "Place the alarm clock on the drawer, organize desktop items, then open the drawer and store all remaining miscellaneous items inside."
+    subgoals:
+      - "place mouse, keyboard, figurine, and alarm clock on target locations"
+      - "pull open drawer"
+      - "put miscellaneous items inside drawer and return arms"
+    reference_scores: {pi05_score: 23.3, pi05_sr: 0.0, mix_score: 60.0, mix_sr: 0.0}
+
+  swap_blocks:
+    phase: 2
+    label: "记忆交换积木"
+    category: "memory_sequence"
+    max_episode_steps: 700
+    requires_arm_return: true
+    instruction: "Swap the two blocks using the empty mat, pressing the button after each move."
+    subgoals:
+      - "move first block to the empty mat and press the confirmation button"
+      - "move second block to the newly freed mat and press the confirmation button"
+      - "move temporary block to the remaining mat, press button, and return both arms"
+    reference_scores: {pi05_score: 0.0, pi05_sr: 0.0, mix_score: 0.0, mix_sr: 0.0}
+
+  stack_blocks_by_language:
+    phase: 2
+    label: "按语言叠积木"
+    category: "language_grounding"
+    max_episode_steps: 400
+    requires_arm_return: true
+    instruction: "Stack the three colored blocks from bottom to top in the instructed color order, then reset the robot arm."
+    subgoals:
+      - "identify required bottom-to-top color sequence from instruction"
+      - "stack middle block onto bottom block stably"
+      - "stack top block onto middle block and return both arms"
+    reference_scores: {pi05_score: 0.0, pi05_sr: 0.0, mix_score: 0.0, mix_sr: 0.0}
+
+  pour_by_language:
+    phase: 2
+    label: "按语言顺序倒液"
+    category: "language_grounding"
+    max_episode_steps: 800
+    requires_arm_return: true
+    instruction: "Pour liquid from each instructed colored bottle into its designated colored bowl in order, then reset the robot arm."
+    subgoals:
+      - "parse ordered bottle-to-bowl color pairs from instruction"
+      - "pour each bottle cleanly into its target bowl in sequence"
+      - "return both arms to home pose"
+    reference_scores: {pi05_score: 0.0, pi05_sr: 0.0, mix_score: 0.0, mix_sr: 0.0}
+
+  cover_blocks:
+    phase: 2
+    label: "记忆掀杯"
+    category: "working_memory"
+    max_episode_steps: 1000
+    requires_arm_return: false
+    instruction: "Cover the blocks from left to right, remember their colors, then uncover them in the instructed color order."
+    subgoals:
+      - "cover all three blocks left to right while recording block colors"
+      - "uncover each block in exact instructed color order"
+    reference_scores: {pi05_score: 9.0, pi05_sr: 6.7, mix_score: 100.0, mix_sr: 100.0}
+
+  general_pickup:
+    phase: 2
+    label: "开放词汇抓取"
+    category: "open_vocab_grounding"
+    max_episode_steps: 200
+    requires_arm_return: false
+    instruction: "Pick up the <target> by 10 cm."
+    subgoals:
+      - "identify the instructed target object among tabletop distractors"
+      - "approach and grasp the target object with the closer arm"
+      - "lift the target object at least 10 cm above the table while keeping it held"
+    reference_scores: {pi05_score: 0.0, pi05_sr: 0.0, mix_score: 100.0, mix_sr: 100.0}

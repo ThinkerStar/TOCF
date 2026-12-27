@@ -1,0 +1,11 @@
+# Group G: VLA-Corrector (LVM visual-dynamics monitor only, no LLM)
+group: G
+name: "VLA-Corrector (LVM only)"
+student_steps: 15
+use_guards: false
+use_skills: false
+teacher_mode: none
+use_vla_corrector: true
+vla_corrector_threshold: 0.42
+vla_corrector_call_teacher: false
+skill_library_version: "lib.v0"

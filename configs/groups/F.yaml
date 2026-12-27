@@ -1,0 +1,26 @@
+# Group F: TOCF (Ours) — Compiled Outcome/Intent Guards + Skills + Heartbeat + Stateful Teacher + Write-back
+group: F
+name: "TOCF (Ours)"
+student_steps: 15
+use_guards: true
+use_outcome_guards: true
+use_intent_guards: true
+use_skills: true
+teacher_mode: stateful
+heartbeat_k: 8
+no_progress_n: 3
+tau_fail: 0.6
+tau_mis: 0.6
+tau_low: 0.3
+tau_match: 0.6
+max_consecutive_skill_uses: 3
+max_consecutive_routing_skill_uses: 16
+max_teacher_recovery_followups: 2
+followup_on_short_student: false
+escalate_on_no_skill_match: false
+min_consecutive_uncertain: 3
+use_event_audit: false
+event_audit_mode: "release"
+event_audit_cooldown: 5
+# Built-in mock reference fallback ("lib.v5"); for real RoboDojo runs pass --lib lib.v0 or your compiled library version.
+skill_library_version: "lib.v5"

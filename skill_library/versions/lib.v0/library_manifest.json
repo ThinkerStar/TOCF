@@ -1,0 +1,20 @@
+{
+  "version": "lib.v0",
+  "outcome_guards": [],
+  "intent_guards": [
+    "g_proposal_freeze"
+  ],
+  "skills": [
+    "sk_retreat_reobserve"
+  ],
+  "candidate_modules": [],
+  "resolved_sources": {
+    "g_proposal_freeze": "algosim.guards.builtin_v0:ProposalFreezeGuard",
+    "sk_retreat_reobserve": "algosim.skills.builtin_v0:RetreatAndReobserveSkill"
+  },
+  "guard_count": 1,
+  "skill_count": 1,
+  "metadata": {
+    "description": "Hand-written baseline lib.v0 (freeze guard + retreat skill)"
+  }
+}

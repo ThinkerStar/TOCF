@@ -1,0 +1,19 @@
+# Stateful Teacher (Group B & Group F default) — OpenAI-compatible multimodal LLM
+mode: stateful
+provider: relay
+env_file: ".env"
+model: "gpt-6.3-astra"
+reasoning_effort: "medium"
+wire_api: "chat"             # "chat" or "responses" (matches relay capability)
+timeout_s: 300.0
+max_retries: 3
+backoff_base_s: 2.0
+keep_recent_image_turns: 4   # Prompt-cache-safe image eviction (borrowed from inspect-robots 0028)
+notes_enabled: true
+capture_raw_wire: true
+# Reference pricing for paper cost reporting (per 1M tokens, USD; relay prices noted separately)
+pricing_usd_per_1m:
+  input: 5.0
+  cached_input: 0.5
+  output: 15.0
+  reasoning: 15.0

@@ -1,0 +1,11 @@
+# Group E: Equal-Budget Periodic Review (key equal-budget control matched to Group F calls/ep)
+group: E
+name: "Equal-Budget Periodic Review"
+student_steps: 15
+use_guards: false
+use_skills: false
+teacher_mode: stateful
+periodic_k: 5
+heartbeat_k: null
+no_progress_n: null
+skill_library_version: "lib.v0"

@@ -1,0 +1,81 @@
+# ==========================================
+# TOCF (Teach Once, Compile Forever) .gitignore
+# ==========================================
+
+# 1. Third-party simulators, assets, and checkpoints
+third_party/
+
+# 2. Local experiment runs, logs, and outputs
+logs/
+experiments/
+outputs/
+runs/
+*.log
+
+# 3. Compiler scratch artifacts (keep compiled .py only if explicitly committed)
+skill_library/candidates/*/compile_prompt.txt
+skill_library/candidates/*/codex_compile_result.json
+skill_library/candidates/*/replay_report.json
+tests/generated/.pytest_tmp*
+tests/generated/*_replay_stdout.txt
+
+# 4. Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.installed.cfg
+*.egg
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# 5. Secrets, credentials, and agent/tool configs
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+
+# 6. Large binary assets / weights / media
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.usd
+*.usda
+*.usdc
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# 7. Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

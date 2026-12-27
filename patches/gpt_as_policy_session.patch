@@ -1,0 +1,42 @@
+diff --git a/hybrid_rollout/robodojo/robodojo_server/session.py b/hybrid_rollout/robodojo/robodojo_server/session.py
+index c0351da..fb0ae87 100644
+--- a/hybrid_rollout/robodojo/robodojo_server/session.py
++++ b/hybrid_rollout/robodojo/robodojo_server/session.py
+@@ -1,5 +1,6 @@
+ """One RoboDojo episode, native action stepping and success/timeout checks."""
+ import hashlib
++import os
+ from pathlib import Path
+ import uuid
+ import numpy as np
+@@ -79,17 +80,19 @@ class RoboDojoSession:
+             eef_quaternions_wxyz=poses[:, 3:], instruction=raw['instruction'],
+             remaining_steps=max(0, self.metadata['max_episode_steps']-self.step_id))
+         if record:
+-            directory = self.episode_dir/'observations'
+-            directory.mkdir(exist_ok=True)
+-            np.savez_compressed(directory/f'{self.step_id:06d}.npz', **self.obs)
+-            if self.video_writer is None:
+-                import imageio.v2 as imageio
+-                self.video_writer = imageio.get_writer(str(self.output/'sensors.mp4'),
+-                    fps=1/self.metadata['control_dt'], codec='libx264', pixelformat='yuv420p',
+-                    macro_block_size=2, output_params=['-movflags', '+faststart'])
+-            frames = [np.asarray(Image.fromarray(images[k]).resize((640, 360))) for k in CAMERAS]
+-            self.video_writer.append_data(np.concatenate(frames, axis=1))
+-            self.video_frames += 1
++            if os.environ.get("ALGOSIM_SKIP_STEP_NPZ") != "1":
++                directory = self.episode_dir/'observations'
++                directory.mkdir(exist_ok=True)
++                np.savez_compressed(directory/f'{self.step_id:06d}.npz', **self.obs)
++            if os.environ.get("ALGOSIM_SKIP_VIDEO") != "1":
++                if self.video_writer is None:
++                    import imageio.v2 as imageio
++                    self.video_writer = imageio.get_writer(str(self.output/'sensors.mp4'),
++                        fps=1/self.metadata['control_dt'], codec='libx264', pixelformat='yuv420p',
++                        macro_block_size=2, output_params=['-movflags', '+faststart'])
++                frames = [np.asarray(Image.fromarray(images[k]).resize((640, 360))) for k in CAMERAS]
++                self.video_writer.append_data(np.concatenate(frames, axis=1))
++                self.video_frames += 1
+         return self.obs
+ 
+     def reset(self, seed, source, policy_version):

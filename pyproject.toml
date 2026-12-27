@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tocf-sim"
+version = "0.1.0"
+description = "TOCF (Teach Once, Compile Forever) — Simulation Framework for Compiling LLM Supervision of VLA Policies into Guards and Bounded Skills"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pyyaml>=6.0",
+  "pillow>=10.0",
+  "msgpack>=1.0",
+  "matplotlib>=3.8",
+  "requests>=2.31",
+  "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+perception = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "transformers>=4.40",
+  "torch>=2.2",
+]
+
+[project.scripts]
+tocf = "algosim.cli:main"
+algosim = "algosim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["algosim*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

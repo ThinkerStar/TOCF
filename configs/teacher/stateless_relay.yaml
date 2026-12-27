@@ -1,0 +1,17 @@
+# Stateless Teacher (Group B' & ablation) — single-turn structured review
+mode: stateless
+provider: relay
+env_file: ".env"
+model: "gpt-6.3-astra"
+reasoning_effort: "medium"
+wire_api: "chat"
+timeout_s: 300.0
+max_retries: 3
+backoff_base_s: 2.0
+recent_decision_summary_k: 3
+capture_raw_wire: true
+pricing_usd_per_1m:
+  input: 5.0
+  cached_input: 0.5
+  output: 15.0
+  reasoning: 15.0
